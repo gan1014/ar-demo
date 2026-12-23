@@ -118,7 +118,7 @@ export function VisitAndSignup() {
     <section
       id="visit"
       ref={sectionRef}
-      className="relative pt-8 pb-24 sm:pt-12 sm:pb-32 border-b border-[rgba(244,238,229,0.12)] bg-[#0C0908]/20 editorial-grid-lines"
+      className="relative py-24 sm:py-32 bg-[#0C0908]/20 editorial-grid-lines"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">

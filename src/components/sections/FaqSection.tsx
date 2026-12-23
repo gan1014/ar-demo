@@ -9,7 +9,10 @@ export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="relative py-24 sm:py-32 bg-[#0C0908]/20">
+    <section
+      id="faq"
+      className="relative py-24 sm:py-32 border-b border-[rgba(244,238,229,0.12)] bg-[#0C0908]/20"
+    >
       <div className="mx-auto max-w-[1140px] px-5 sm:px-8 lg:px-12">
         <div className="space-y-4 mb-12">
           <RevealBlock>

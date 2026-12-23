@@ -1,14 +1,52 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { RESTAURANT } from "@/data/restaurant";
-
-const STAGES = ["Soaking", "Layering", "Simmering", "Serving"];
 
 interface IntroPreloaderProps {
   onComplete: () => void;
 }
+
+const ORBIT_PLATES = [
+  {
+    id: "biryani",
+    src: "/images/dish-biryani.jpg",
+    alt: "Mutton Dum Biryani",
+    angleDeg: 0,
+  },
+  {
+    id: "grill",
+    src: "/images/dish-grill.jpg",
+    alt: "Charcoal Al-Faham",
+    angleDeg: 60,
+  },
+  {
+    id: "chinese",
+    src: "/images/dish-chinese.jpg",
+    alt: "Schezwan Wok Rice",
+    angleDeg: 120,
+  },
+  {
+    id: "ghee-rice",
+    src: "/images/dish-ghee-rice.jpg",
+    alt: "Malabar Ghee Rice",
+    angleDeg: 180,
+  },
+  {
+    id: "parotta",
+    src: "/images/dish-parotta.jpg",
+    alt: "Madurai Bun Parotta",
+    angleDeg: 240,
+  },
+  {
+    id: "royal-biryani",
+    src: "/images/hero-biryani.jpg",
+    alt: "Royal Chicken Dum Biryani",
+    angleDeg: 300,
+  },
+];
 
 const emptySubscribe = () => () => {};
 
@@ -33,10 +71,7 @@ export function IntroPreloader({ onComplete }: IntroPreloaderProps) {
     () => false
   );
   const containerRef = useRef<HTMLDivElement>(null);
-  const archPathRef = useRef<SVGPathElement>(null);
-  const dotRef = useRef<SVGCircleElement>(null);
-  const [count, setCount] = useState(1);
-  const [stageIndex, setStageIndex] = useState(0);
+  const orbitRingRef = useRef<HTMLDivElement>(null);
   const [dismissed, setDismissed] = useState(false);
 
   const finishIntro = () => {
@@ -54,8 +89,9 @@ export function IntroPreloader({ onComplete }: IntroPreloaderProps) {
     }
 
     gsap.to(containerRef.current, {
-      yPercent: -100,
-      duration: 0.65,
+      opacity: 0,
+      scale: 1.04,
+      duration: 0.6,
       ease: "power3.inOut",
       onComplete: () => {
         onComplete();
@@ -70,45 +106,87 @@ export function IntroPreloader({ onComplete }: IntroPreloaderProps) {
     }
 
     const ctx = gsap.context(() => {
-      const counterObj = { val: 1 };
-
-      if (archPathRef.current) {
-        const length = archPathRef.current.getTotalLength();
-        gsap.set(archPathRef.current, {
-          strokeDasharray: length,
-          strokeDashoffset: length,
-        });
-        gsap.to(archPathRef.current, {
-          strokeDashoffset: 0,
-          duration: 1.9,
-          ease: "power2.inOut",
-        });
-      }
-
-      if (dotRef.current) {
-        gsap.fromTo(
-          dotRef.current,
-          { scale: 0, opacity: 0, transformOrigin: "center" },
-          { scale: 1, opacity: 1, duration: 0.5, delay: 0.15, ease: "back.out(2)" }
-        );
-      }
-
-      gsap.to(counterObj, {
-        val: 100,
-        duration: 2.0,
-        ease: "power2.out",
-        onUpdate: () => {
-          const current = Math.round(counterObj.val);
-          setCount(current);
-          if (current < 26) setStageIndex(0);
-          else if (current < 55) setStageIndex(1);
-          else if (current < 84) setStageIndex(2);
-          else setStageIndex(3);
-        },
+      const tl = gsap.timeline({
         onComplete: () => {
-          gsap.delayedCall(0.18, finishIntro);
+          finishIntro();
         },
       });
+
+      // 1. Center "AR Minar" name appears first
+      tl.fromTo(
+        ".preloader-brand",
+        { opacity: 0, scale: 0.88, y: 12, filter: "blur(8px)" },
+        {
+          opacity: 1,
+          scale: 1,
+          y: 0,
+          filter: "blur(0px)",
+          duration: 0.65,
+          ease: "power3.out",
+        }
+      )
+        // Subtle orbital guide ring fades in
+        .fromTo(
+          ".preloader-guide-ring",
+          { opacity: 0, scale: 0.75 },
+          { opacity: 1, scale: 1, duration: 0.6, ease: "power2.out" },
+          "-=0.35"
+        )
+        // 2. Circular food plates pop in around the AR Minar name
+        .fromTo(
+          ".preloader-plate-inner",
+          { opacity: 0, scale: 0 },
+          {
+            opacity: 1,
+            scale: 1,
+            duration: 0.55,
+            stagger: 0.08,
+            ease: "back.out(1.6)",
+          },
+          "-=0.3"
+        )
+        // 3. Spin the circular ring of plates around the AR Minar name
+        .to(
+          orbitRingRef.current,
+          {
+            rotation: 360,
+            duration: 2.1,
+            ease: "power2.inOut",
+          },
+          "-=0.45"
+        )
+        // Counter-rotate each plate so the dishes stay upright while orbiting
+        .to(
+          ".preloader-plate-inner",
+          {
+            rotation: -360,
+            duration: 2.1,
+            ease: "power2.inOut",
+          },
+          "<"
+        )
+        // 4. Plates expand & fade out smoothly before Hero reveals
+        .to(
+          ".preloader-plate-inner",
+          {
+            scale: 0.75,
+            opacity: 0,
+            duration: 0.4,
+            stagger: 0.03,
+            ease: "power2.in",
+          },
+          "-=0.2"
+        )
+        .to(
+          ".preloader-brand",
+          {
+            scale: 1.06,
+            opacity: 0,
+            duration: 0.35,
+            ease: "power2.in",
+          },
+          "-=0.25"
+        );
     }, containerRef);
 
     return () => ctx.revert();
@@ -122,60 +200,83 @@ export function IntroPreloader({ onComplete }: IntroPreloaderProps) {
       ref={containerRef}
       role="status"
       aria-label="Loading AR Minar Family Restaurant"
-      className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#0C0908] px-6 py-7 sm:px-10 sm:py-9 text-[#F4EEE5]"
+      className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#0C0908] px-6 py-7 sm:px-10 sm:py-9 text-[#F4EEE5] overflow-hidden"
     >
+      {/* Ambient Warm Radial Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(230,168,124,0.14)_0%,rgba(12,9,8,0)_58%)]"
+      />
+
       {/* Top Row */}
-      <div className="flex items-center justify-between">
-        <span className="font-serif text-xl sm:text-2xl italic text-[#F4EEE5]">
-          {RESTAURANT.shortName}
+      <div className="relative z-10 flex items-center justify-between">
+        <span className="micro-label text-[#9A8E82]">
+          Pallikaranai · Chennai
         </span>
-        <div className="flex items-center gap-5">
-          <span className="hidden sm:inline micro-label text-[#9A8E82]">
-            Pallikaranai · Chennai
-          </span>
-          <button
-            type="button"
-            onClick={finishIntro}
-            className="micro-label rounded-full border border-[rgba(244,238,229,0.22)] px-4 py-2 text-[#F4EEE5] hover:border-[#E6A87C] hover:text-[#E6A87C] transition-colors"
-          >
-            Skip Intro
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={finishIntro}
+          className="micro-label rounded-full border border-[rgba(244,238,229,0.22)] px-4 py-2 text-[#F4EEE5] hover:border-[#E6A87C] hover:text-[#E6A87C] transition-colors cursor-pointer"
+        >
+          Skip Intro
+        </button>
       </div>
 
-      {/* Center Arch Draw */}
-      <div className="flex items-center justify-center">
-        <svg
-          width="150"
-          height="210"
-          viewBox="0 0 150 210"
-          fill="none"
-          aria-hidden="true"
-          className="overflow-visible"
-        >
-          <path
-            ref={archPathRef}
-            d="M 15 198 L 15 80 C 15 38 42 12 75 12 C 108 12 135 38 135 80 L 135 198 Z"
-            stroke="#E6A87C"
-            strokeWidth="1.2"
+      {/* Center Stage: AR Minar Name + Orbiting Circular Food Plates */}
+      <div className="relative z-10 flex flex-1 items-center justify-center">
+        <div className="relative flex items-center justify-center h-[300px] w-[300px] sm:h-[420px] sm:w-[420px]">
+          {/* Subtle Circular Guide Ring */}
+          <div
+            aria-hidden="true"
+            className="preloader-guide-ring absolute inset-4 sm:inset-6 rounded-full border border-[rgba(230,168,124,0.22)]"
           />
-          <circle ref={dotRef} cx="75" cy="94" r="3.5" fill="#E6A87C" />
-        </svg>
+
+          {/* Center Brand Name */}
+          <div className="preloader-brand relative z-20 text-center px-4">
+            <h1 className="font-serif text-4xl sm:text-6xl italic tracking-tight text-[#F4EEE5] leading-none">
+              {RESTAURANT.shortName}
+            </h1>
+            <p className="mt-2 micro-label text-[#E6A87C]">
+              Family Restaurant
+            </p>
+          </div>
+
+          {/* Rotating Orbital Ring of Circular Food Plates */}
+          <div
+            ref={orbitRingRef}
+            aria-hidden="true"
+            className="absolute inset-0 pointer-events-none"
+          >
+            {ORBIT_PLATES.map((plate) => (
+              <div
+                key={plate.id}
+                style={{
+                  transform: `rotate(${plate.angleDeg}deg)`,
+                }}
+                className="absolute inset-0 flex items-start justify-center"
+              >
+                <div className="preloader-plate-inner -mt-2 sm:-mt-3 h-16 w-16 sm:h-24 sm:w-24 rounded-full overflow-hidden border border-[rgba(230,168,124,0.55)] bg-[#15100D] shadow-[0_14px_34px_rgba(0,0,0,0.75)]">
+                  <Image
+                    src={plate.src}
+                    alt={plate.alt}
+                    width={96}
+                    height={96}
+                    priority
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* Bottom Row */}
-      <div className="flex items-end justify-between">
-        <div>
-          <span className="micro-label text-[#9A8E82] block mb-1">
-            Kitchen Craft
-          </span>
-          <p className="font-serif text-2xl sm:text-3xl italic text-[#E6A87C]">
-            {STAGES[stageIndex]}...
-          </p>
-        </div>
-        <div className="font-serif text-5xl sm:text-7xl font-normal tracking-tight text-[#F4EEE5] tabular-nums">
-          {String(count).padStart(3, "0")}
-        </div>
+      <div className="relative z-10 flex items-center justify-between text-xs text-[#9A8E82]">
+        <span className="micro-label">7:00 AM – 1:00 AM IST</span>
+        <span className="font-serif italic text-base text-[#E6A87C]">
+          Slow Dum · Charcoal Grills
+        </span>
       </div>
     </div>
   );
