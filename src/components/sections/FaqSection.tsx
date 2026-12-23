@@ -3,24 +3,24 @@
 import { useState } from "react";
 import { Plus } from "lucide-react";
 import { FAQS } from "@/data/restaurant";
+import { FramedEyebrow, RevealBlock } from "@/components/ui/EditorialReveal";
 
 export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="relative py-24 sm:py-32 bg-[#0C0908]">
+    <section className="relative py-24 sm:py-32 bg-[#0C0908]/20">
       <div className="mx-auto max-w-[1140px] px-5 sm:px-8 lg:px-12">
-        <div className="space-y-3 mb-12">
-          <div className="flex items-center gap-3">
-            <span className="micro-label text-[#E6A87C]">(GOOD TO KNOW)</span>
-            <span className="micro-label text-[#9A8E82]">
-              FREQUENTLY ASKED
-            </span>
-          </div>
-          <h2 className="font-serif text-4xl sm:text-5xl font-normal text-[#F4EEE5]">
-            Before you{" "}
-            <span className="italic text-[#E6A87C]">step in.</span>
-          </h2>
+        <div className="space-y-4 mb-12">
+          <RevealBlock>
+            <FramedEyebrow>(GOOD TO KNOW) FREQUENTLY ASKED</FramedEyebrow>
+          </RevealBlock>
+          <RevealBlock delay={0.08}>
+            <h2 className="font-serif text-4xl sm:text-5xl font-normal text-[#F4EEE5]">
+              Before you{" "}
+              <span className="italic text-[#E6A87C]">step in.</span>
+            </h2>
+          </RevealBlock>
         </div>
 
         <div className="border-t border-[rgba(244,238,229,0.12)]">

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { FramedEyebrow, RevealBlock } from "@/components/ui/EditorialReveal";
 
 const MARQUEE_PHRASE =
   "WOOD-FIRED DUM BIRYANI · CHARCOAL GRILLS · PALLIKARANAI · OPEN TILL 1 AM · ";
@@ -7,7 +8,7 @@ export function CenterpieceMarquee() {
   return (
     <section
       aria-label="Signature Dum Biryani Showcase"
-      className="relative py-28 sm:py-36 border-b border-[rgba(244,238,229,0.12)] bg-[#0C0908] overflow-hidden"
+      className="relative py-28 sm:py-36 border-b border-[rgba(244,238,229,0.12)] bg-[#0C0908]/20 overflow-hidden"
     >
       {/* Outlined Scrolling Marquee Backdrop */}
       <div
@@ -45,12 +46,14 @@ export function CenterpieceMarquee() {
             className="object-cover"
           />
         </div>
-        <span className="micro-label text-[#E6A87C] mt-8">
-          FRESH HANDI BATCHES · ALL DAY
-        </span>
-        <p className="font-serif text-2xl sm:text-3xl italic text-[#F4EEE5] mt-2">
-          Sealed with dough, unsealed at your table.
-        </p>
+        <RevealBlock className="mt-8">
+          <FramedEyebrow>FRESH HANDI BATCHES · ALL DAY</FramedEyebrow>
+        </RevealBlock>
+        <RevealBlock delay={0.08}>
+          <p className="font-serif text-2xl sm:text-3xl italic text-[#F4EEE5] mt-4">
+            Sealed with dough, unsealed at your table.
+          </p>
+        </RevealBlock>
       </div>
     </section>
   );

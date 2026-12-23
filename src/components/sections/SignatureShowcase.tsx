@@ -7,6 +7,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight } from "lucide-react";
 import { SIGNATURE_SHOWCASE } from "@/data/menu";
+import { FramedEyebrow, RevealBlock } from "@/components/ui/EditorialReveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -47,7 +48,7 @@ export function SignatureShowcase() {
   return (
     <section
       ref={sectionRef}
-      className="relative border-b border-[rgba(244,238,229,0.12)] bg-[#0C0908] overflow-hidden"
+      className="relative border-b border-[rgba(244,238,229,0.12)] bg-[#0C0908]/20 overflow-hidden"
     >
       {/* Desktop Pinned Horizontal Track */}
       <div className="hidden lg:flex h-screen items-center">
@@ -57,22 +58,23 @@ export function SignatureShowcase() {
         >
           {/* Intro Column */}
           <div className="flex w-[420px] shrink-0 flex-col justify-between border-r border-[rgba(244,238,229,0.12)] px-12 py-24">
-            <div className="flex items-center gap-3">
-              <span className="micro-label text-[#E6A87C]">(04)</span>
-              <span className="micro-label text-[#9A8E82]">
-                SIGNATURE PLATES
-              </span>
-            </div>
+            <RevealBlock>
+              <FramedEyebrow>(04) SIGNATURE PLATES</FramedEyebrow>
+            </RevealBlock>
 
             <div className="space-y-5">
-              <h2 className="font-serif text-5xl font-normal leading-[1.06] text-[#F4EEE5]">
-                Five kitchens,{" "}
-                <span className="italic text-[#E6A87C]">one table.</span>
-              </h2>
-              <p className="text-sm leading-relaxed text-[#9A8E82]">
-                From copper-deg dum biryani to smoky live-charcoal grills and
-                hand-tossed Madurai parotta—scroll across our signature plates.
-              </p>
+              <RevealBlock delay={0.08}>
+                <h2 className="font-serif text-5xl font-normal leading-[1.06] text-[#F4EEE5]">
+                  Five kitchens,{" "}
+                  <span className="italic text-[#E6A87C]">one table.</span>
+                </h2>
+              </RevealBlock>
+              <RevealBlock delay={0.14}>
+                <p className="text-sm leading-relaxed text-[#9A8E82]">
+                  From copper-deg dum biryani to smoky live-charcoal grills and
+                  hand-tossed Madurai parotta—scroll across our signature plates.
+                </p>
+              </RevealBlock>
             </div>
 
             <span className="micro-label text-[#9A8E82]">

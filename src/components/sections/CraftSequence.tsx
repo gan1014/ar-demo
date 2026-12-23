@@ -43,7 +43,7 @@ export function CraftSequence() {
   return (
     <section
       ref={containerRef}
-      className="relative border-b border-[rgba(244,238,229,0.12)] bg-[#0C0908]"
+      className="relative border-b border-[rgba(244,238,229,0.12)] bg-[#0C0908]/20"
     >
       {/* Desktop Pinned Split-Screen */}
       <div className="hidden lg:flex min-h-screen items-center">

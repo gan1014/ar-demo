@@ -1,12 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import {
-  MENU_CATEGORIES,
-  MENU_ITEMS,
-  type MenuCategoryId,
-} from "@/data/menu";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { MENU_CATEGORIES, MENU_ITEMS, type MenuCategoryId } from "@/data/menu";
 import { RESTAURANT } from "@/data/restaurant";
+import { FramedEyebrow, RevealBlock } from "@/components/ui/EditorialReveal";
 
 export function MenuSection() {
   const [activeCategory, setActiveCategory] =
@@ -20,25 +19,33 @@ export function MenuSection() {
   return (
     <section
       id="menu"
-      className="relative py-24 sm:py-32 border-b border-[rgba(244,238,229,0.12)] bg-[#0C0908] editorial-grid-lines"
+      className="relative py-24 sm:py-32 border-b border-[rgba(244,238,229,0.12)] bg-[#0C0908]/20 editorial-grid-lines"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-[rgba(244,238,229,0.12)]">
-          <div className="space-y-3">
-            <div className="flex items-center gap-3">
-              <span className="micro-label text-[#E6A87C]">(MENU)</span>
-              <span className="micro-label text-[#9A8E82]">
-                DINE-IN &amp; TAKEAWAY
-              </span>
-            </div>
-            <h2 className="font-serif text-4xl sm:text-6xl font-normal text-[#F4EEE5]">
-              The Kitchen{" "}
-              <span className="italic text-[#E6A87C]">Explorer</span>
-            </h2>
+          <div className="space-y-4">
+            <RevealBlock>
+              <FramedEyebrow>(MENU) DINE-IN &amp; TAKEAWAY</FramedEyebrow>
+            </RevealBlock>
+            <RevealBlock delay={0.08}>
+              <h2 className="font-serif text-4xl sm:text-6xl font-normal text-[#F4EEE5]">
+                The Kitchen{" "}
+                <span className="italic text-[#E6A87C]">Explorer</span>
+              </h2>
+            </RevealBlock>
           </div>
 
-          <p className="micro-label text-[#9A8E82]">{RESTAURANT.pricingNote}</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <p className="micro-label text-[#9A8E82]">{RESTAURANT.pricingNote}</p>
+            <Link
+              href="/order"
+              className="inline-flex items-center gap-2 rounded-full bg-[#F4EEE5] px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#0C0908] transition-colors hover:bg-[#E6A87C]"
+            >
+              Start Ordering
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
         </div>
 
         {/* Category Tabs */}

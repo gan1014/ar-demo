@@ -205,7 +205,7 @@ export function HeroSection({ ready }: HeroSectionProps) {
     <section
       id="home"
       ref={sectionRef}
-      className="relative min-h-[100svh] lg:h-screen flex flex-col justify-between pt-24 pb-8 sm:pb-10 overflow-hidden bg-[#0C0908] border-b border-[rgba(244,238,229,0.12)]"
+      className="relative min-h-[100svh] lg:h-screen flex flex-col justify-between pt-24 pb-8 sm:pb-10 overflow-hidden bg-transparent border-b border-[rgba(244,238,229,0.12)]"
     >
       {/* Multi-layered procedural organic fog */}
       <AtmosphericFog scrollProgressRef={scrollProgressRef} />
@@ -213,7 +213,7 @@ export function HeroSection({ ready }: HeroSectionProps) {
       {/* Subtle foreground smoke drift across lower-left / table edge (never blocks interactions) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#0C0908] via-[#0C0908]/55 to-transparent z-20"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0C0908]/65 via-[#0C0908]/25 to-transparent z-20"
       />
 
       {/* Main Stage */}
@@ -304,26 +304,30 @@ export function HeroSection({ ready }: HeroSectionProps) {
               className="relative -right-[26%] h-[min(78vh,740px)] w-[min(78vh,740px)] rounded-full transition-transform duration-150 ease-out will-change-transform select-none"
               style={{
                 transform: `rotate(${tableAngle}deg)`,
-                background:
-                  "radial-gradient(circle at center, #261B15 0%, #1B130F 54%, #120D0A 86%, #0C0908 100%)",
-                boxShadow:
-                  "0 0 90px rgba(0, 0, 0, 0.85), inset 0 0 40px rgba(230, 168, 124, 0.06)",
-                border: "1px solid rgba(244, 238, 229, 0.14)",
+                boxShadow: "0 0 90px rgba(0, 0, 0, 0.88)",
               }}
             >
-              {/* Concentric Wood / Brass Turntable Rings */}
+              {/* Ornate Black & Gold Rolling Table Surface (cropped inside scalloped rim) */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-[12%] rounded-full border border-[rgba(244,238,229,0.06)]"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-[26%] rounded-full border border-[rgba(244,238,229,0.05)]"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-14 w-14 rounded-full border-2 border-[rgba(230,168,124,0.35)] bg-[#0C0908]/60"
-              />
+                className="pointer-events-none absolute inset-0 rounded-full overflow-hidden border border-[rgba(230,168,124,0.35)]"
+              >
+                <Image
+                  src="/images/hero-turntable-gold.jpg"
+                  alt=""
+                  fill
+                  priority
+                  sizes="740px"
+                  className="object-cover scale-[1.09]"
+                />
+                <div
+                  className="absolute inset-0 rounded-full"
+                  style={{
+                    background:
+                      "radial-gradient(circle at center, rgba(12,9,8,0.18) 0%, rgba(12,9,8,0.38) 65%, rgba(12,9,8,0.78) 100%)",
+                  }}
+                />
+              </div>
 
               {/* 6 Plated Dishes Orbiting the Rim */}
               {dishes.map((dish, idx) => {
@@ -331,8 +335,8 @@ export function HeroSection({ ready }: HeroSectionProps) {
                 const baseAngleDeg = 180 + idx * stepAngle;
                 const rad = (baseAngleDeg * Math.PI) / 180;
                 const radiusPct = 36;
-                const leftPct = 50 + radiusPct * Math.cos(rad);
-                const topPct = 50 + radiusPct * Math.sin(rad);
+                const leftPct = Number((50 + radiusPct * Math.cos(rad)).toFixed(4));
+                const topPct = Number((50 + radiusPct * Math.sin(rad)).toFixed(4));
 
                 // Compute angular distance from 9 o'clock focal point
                 const effectiveAngle =
@@ -342,8 +346,13 @@ export function HeroSection({ ready }: HeroSectionProps) {
                   0,
                   1 - Math.min(distFrom180, 360 - distFrom180) / 90
                 );
-                const plateScale = 0.84 + normalizedProximity * 0.34;
-                const plateOpacity = 0.52 + normalizedProximity * 0.48;
+                const plateScale = Number(
+                  (0.84 + normalizedProximity * 0.34).toFixed(4)
+                );
+                const plateOpacity = Number(
+                  (0.52 + normalizedProximity * 0.48).toFixed(4)
+                );
+                const counterRotate = Number((-tableAngle).toFixed(4));
 
                 return (
                   <button
@@ -355,7 +364,7 @@ export function HeroSection({ ready }: HeroSectionProps) {
                     style={{
                       left: `${leftPct}%`,
                       top: `${topPct}%`,
-                      transform: `translate(-50%, -50%) rotate(${-tableAngle}deg) scale(${plateScale})`,
+                      transform: `translate(-50%, -50%) rotate(${counterRotate}deg) scale(${plateScale})`,
                       opacity: plateOpacity,
                     }}
                     className="group absolute h-[185px] w-[185px] xl:h-[210px] xl:w-[210px] rounded-full cursor-pointer focus:outline-none transition-[opacity] duration-150"
@@ -393,8 +402,20 @@ export function HeroSection({ ready }: HeroSectionProps) {
 
           {/* Mobile & Tablet Compact Turntable Stage */}
           <div className="lg:hidden order-1 flex flex-col items-center pt-2">
-            <div className="relative h-64 w-64 sm:h-72 sm:w-72 rounded-full border border-[rgba(230,168,124,0.4)] bg-[#15100D] p-2 shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
-              <div className="relative h-full w-full overflow-hidden rounded-full">
+            <div className="relative h-72 w-72 sm:h-80 sm:w-80 rounded-full p-7 shadow-[0_20px_50px_rgba(0,0,0,0.85)]">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-full overflow-hidden border border-[rgba(230,168,124,0.4)]"
+              >
+                <Image
+                  src="/images/hero-turntable-gold.jpg"
+                  alt=""
+                  fill
+                  sizes="320px"
+                  className="object-cover scale-[1.09]"
+                />
+              </div>
+              <div className="relative z-10 h-full w-full overflow-hidden rounded-full border border-[rgba(230,168,124,0.45)]">
                 {dishes.map((dish, idx) => (
                   <Image
                     key={dish.menuId}

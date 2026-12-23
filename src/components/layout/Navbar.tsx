@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { Menu, ShoppingBag, X } from "lucide-react";
 import { RESTAURANT } from "@/data/restaurant";
+import { useCart } from "@/context/CartContext";
 
 const NAV_LINKS = [
   { label: "Menu", href: "/#menu" },
@@ -30,6 +31,7 @@ function computeIstOpenStatus(): boolean {
 }
 
 export function Navbar() {
+  const { totalItems, openDrawer } = useCart();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isOpenNow, setIsOpenNow] = useState<boolean | null>(null);
@@ -117,11 +119,25 @@ export function Navbar() {
               </span>
             </div>
 
+            {totalItems > 0 && (
+              <button
+                type="button"
+                onClick={openDrawer}
+                aria-label="Open order cart"
+                className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(244,238,229,0.2)] text-[#F4EEE5] hover:border-[#E6A87C] transition-colors"
+              >
+                <ShoppingBag className="h-4 w-4" />
+                <span className="absolute -top-1 -right-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#E6A87C] px-1 text-[10px] font-semibold text-[#0C0908] tabular-nums">
+                  {totalItems}
+                </span>
+              </button>
+            )}
+
             <Link
-              href="/#menu"
+              href="/order"
               className="hidden sm:inline-flex items-center justify-center rounded-full bg-[#F4EEE5] px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#0C0908] transition-colors hover:bg-[#E6A87C]"
             >
-              Explore Menu
+              Start Ordering
             </Link>
 
             <button
@@ -169,11 +185,11 @@ export function Navbar() {
               <span>{RESTAURANT.hours.display}</span>
             </div>
             <Link
-              href="/#menu"
+              href="/order"
               onClick={() => setMobileOpen(false)}
               className="flex w-full items-center justify-center rounded-full bg-[#F4EEE5] py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-[#0C0908]"
             >
-              Explore Full Menu
+              Start Ordering
             </Link>
           </div>
         </div>

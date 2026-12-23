@@ -55,6 +55,21 @@ export function ManifestoSection() {
           },
         }
       );
+
+      gsap.fromTo(
+        ".manifesto-bridge-line",
+        { scaleY: 0, transformOrigin: "top center" },
+        {
+          scaleY: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "center 50%",
+            end: "bottom 65%",
+            scrub: true,
+          },
+        }
+      );
     }, sectionRef);
 
     return () => ctx.revert();
@@ -64,7 +79,7 @@ export function ManifestoSection() {
     <section
       id="story"
       ref={sectionRef}
-      className="relative py-24 sm:py-36 border-b border-[rgba(244,238,229,0.12)] editorial-grid-lines"
+      className="relative pt-24 sm:pt-36 pb-10 sm:pb-14 editorial-grid-lines"
     >
       <div className="mx-auto max-w-[1140px] px-5 sm:px-8 lg:px-12 text-center">
         <div className="flex items-center justify-center gap-3 mb-10">
@@ -114,6 +129,11 @@ export function ManifestoSection() {
               AR
             </span>
           </div>
+        </div>
+
+        {/* Continuous Vertical Hairline Bridge into Visit Section */}
+        <div className="mt-10 flex justify-center" aria-hidden="true">
+          <div className="manifesto-bridge-line h-16 sm:h-20 w-px bg-gradient-to-b from-[#E6A87C]/60 to-[rgba(244,238,229,0.16)]" />
         </div>
       </div>
     </section>

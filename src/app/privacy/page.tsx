@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-[#0C0908] text-[#F4EEE5] flex flex-col">
+    <div className="min-h-screen bg-[#0C0908]/45 text-[#F4EEE5] flex flex-col">
       <Navbar />
 
       <main className="flex-1 mx-auto w-full max-w-[820px] px-5 sm:px-8 pt-32 pb-24 space-y-10">

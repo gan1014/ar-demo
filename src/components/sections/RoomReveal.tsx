@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
 import { RESTAURANT } from "@/data/restaurant";
 import { FrostedGlassWipe } from "@/components/ui/FrostedGlassWipe";
+import { FramedEyebrow, RevealBlock } from "@/components/ui/EditorialReveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -61,9 +62,10 @@ export function RoomReveal() {
       className="relative py-24 sm:py-36 border-b border-[rgba(244,238,229,0.12)] overflow-hidden editorial-grid-lines"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div className="flex items-center justify-center gap-3 mb-8">
-          <span className="micro-label text-[#E6A87C]">(05)</span>
-          <span className="micro-label text-[#9A8E82]">THE DINING ROOM</span>
+        <div className="flex justify-center mb-8">
+          <RevealBlock>
+            <FramedEyebrow>(05) THE DINING ROOM</FramedEyebrow>
+          </RevealBlock>
         </div>
 
         {/* Split Headline */}

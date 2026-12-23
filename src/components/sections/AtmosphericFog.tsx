@@ -182,12 +182,12 @@ export function AtmosphericFog({ scrollProgressRef }: AtmosphericFogProps) {
         ref={canvasRef}
         className="h-full w-full opacity-95"
       />
-      {/* Subtle dark vignette so typography always maintains crisp contrast */}
+      {/* Subtle dark edge vignette so typography stays crisp while marble veins shine through */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse at 65% 50%, transparent 25%, rgba(12, 9, 8, 0.72) 85%, #0C0908 100%)",
+            "radial-gradient(ellipse at 65% 50%, transparent 30%, rgba(12, 9, 8, 0.36) 85%, rgba(12, 9, 8, 0.55) 100%)",
         }}
       />
     </div>

@@ -29,6 +29,7 @@ export function HomeExperience() {
       <main>
         <HeroSection ready={introReady} />
         <ManifestoSection />
+        <VisitAndSignup />
         <CraftSequence />
         <SignatureShowcase />
         <RoomReveal />
@@ -36,7 +37,6 @@ export function HomeExperience() {
         <MenuSection />
         <GallerySection />
         <CenterpieceMarquee />
-        <VisitAndSignup />
         <FaqSection />
       </main>
       <Footer />

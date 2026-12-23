@@ -1,21 +1,24 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { RESTAURANT } from "@/data/restaurant";
+import { FramedEyebrow, RevealBlock } from "@/components/ui/EditorialReveal";
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-[rgba(244,238,229,0.12)] bg-[#0C0908] pt-16 sm:pt-20 overflow-hidden">
+    <footer className="relative border-t border-[rgba(244,238,229,0.12)] bg-[#0C0908]/40 pt-16 sm:pt-20 overflow-hidden">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Top CTA Row */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-14 border-b border-[rgba(244,238,229,0.12)]">
-          <div>
-            <span className="micro-label text-[#E6A87C] block mb-3">
-              PALLIKARANAI · CHENNAI
-            </span>
-            <h2 className="font-serif text-3xl sm:text-5xl font-normal tracking-tight text-[#F4EEE5]">
-              Hungry tonight?{" "}
-              <span className="italic text-[#E6A87C]">The handi is warm.</span>
-            </h2>
+          <div className="space-y-4">
+            <RevealBlock>
+              <FramedEyebrow>PALLIKARANAI · CHENNAI</FramedEyebrow>
+            </RevealBlock>
+            <RevealBlock delay={0.08}>
+              <h2 className="font-serif text-3xl sm:text-5xl font-normal tracking-tight text-[#F4EEE5]">
+                Hungry tonight?{" "}
+                <span className="italic text-[#E6A87C]">The handi is warm.</span>
+              </h2>
+            </RevealBlock>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -29,10 +32,10 @@ export function Footer() {
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
             <Link
-              href="/#menu"
+              href="/order"
               className="inline-flex items-center rounded-full border border-[rgba(244,238,229,0.22)] px-6 py-3 text-[11px] font-medium uppercase tracking-[0.14em] text-[#F4EEE5] transition-colors hover:border-[#E6A87C] hover:text-[#E6A87C]"
             >
-              View Menu
+              Start Ordering
             </Link>
           </div>
         </div>

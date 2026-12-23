@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { RESTAURANT } from "@/data/restaurant";
+import { OrderingShell } from "@/components/ordering/OrderingShell";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -47,8 +48,20 @@ export default function RootLayout({
       lang="en"
       className={`${cormorant.variable} ${plusJakarta.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#0C0908] text-[#F4EEE5] font-sans">
-        {children}
+      <body className="min-h-full bg-transparent text-[#F4EEE5] font-sans relative">
+        {/* Global Black & Gold Marble Project Background */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage: "url('/images/bg-black-gold-marble.jpg')",
+          }}
+        >
+          <div className="absolute inset-0 bg-[#0C0908]/32" />
+        </div>
+        <div className="relative z-10">
+          <OrderingShell>{children}</OrderingShell>
+        </div>
       </body>
     </html>
   );
