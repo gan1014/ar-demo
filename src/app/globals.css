@@ -1,26 +1,129 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-primary: #0C0908;
+  --bg-elevated: #15100D;
+  --glow-warm: rgba(120, 68, 36, 0.22);
+  --ink-primary: #F4EEE5;
+  --ink-accent: #E6A87C;
+  --ink-muted: #9A8E82;
+  --hairline: rgba(244, 238, 229, 0.12);
+  --hairline-strong: rgba(244, 238, 229, 0.22);
+  --pill-bg: #F4EEE5;
+  --pill-ink: #0C0908;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-obsidian: #0C0908;
+  --color-obsidian-elevated: #15100D;
+  --color-ivory: #F4EEE5;
+  --color-saffron: #E6A87C;
+  --color-taupe: #9A8E82;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--bg-primary);
+  color: var(--ink-primary);
+  scroll-behavior: auto;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(230, 168, 124, 0.28);
+  color: #F4EEE5;
+}
+
+/* Arch mask & architectural editorial utilities */
+.arch-mask {
+  border-top-left-radius: 9999px;
+  border-top-right-radius: 9999px;
+}
+
+.outline-numeral {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(244, 238, 229, 0.34);
+}
+
+.outline-marquee-text {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(244, 238, 229, 0.24);
+}
+
+/* Subtle editorial grid backdrop */
+.editorial-grid-lines {
+  background-image: linear-gradient(
+    to right,
+    transparent calc(25% - 1px),
+    rgba(244, 238, 229, 0.05) 25%,
+    transparent calc(25% + 1px),
+    transparent calc(50% - 1px),
+    rgba(244, 238, 229, 0.05) 50%,
+    transparent calc(50% + 1px),
+    transparent calc(75% - 1px),
+    rgba(244, 238, 229, 0.05) 75%,
+    transparent calc(75% + 1px)
+  );
+}
+
+/* Micro-label standard */
+.micro-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Marquee animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-slow {
+  animation: marquee-scroll 34s linear infinite;
+}
+
+/* Rotating seal */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 24s linear infinite;
+}
+
+/* Hide scrollbar for mobile horizontal snap rail */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-slow,
+  .animate-spin-slow {
+    animation: none !important;
+  }
 }
